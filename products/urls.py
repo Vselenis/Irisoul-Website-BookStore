@@ -28,5 +28,25 @@ urlpatterns = [
         'books/<slug:slug>/download/',
         FreePDFDownloadView.as_view(product_type=Product.ProductType.BOOK),
         name='book-download',
-    )
+    ),
+
+
+    path(
+        'board-games/',
+        ProductListView.as_view(
+            product_type=Product.ProductType.BOARD_GAME,
+            heading='Board Games',
+            offers=(
+                'bundles', 'deals'),
+        ),
+        name='board_game-list',
+    ),
+    path(
+        'board-games/<slug:slug>/',
+        ProductDetailView.as_view(
+            product_type=Product.ProductType.BOARD_GAME,
+            related_title='Related Board Games',
+        ),
+        name='board_game-detail',
+    ),
 ]

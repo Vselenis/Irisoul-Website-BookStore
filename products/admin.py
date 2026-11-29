@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django import forms
-from .models import Author, Book, Category, Product, Publisher, Review,  Bundle, BundleProduct, FreePDFProduct
+from .models import Author, Book, Category, Product, Publisher, Review,  Bundle, BundleProduct, FreePDFProduct,BookProduct, BoardGame, BoardGameProduct
 
 from django.forms.models import BaseInlineFormSet
 # Register your models here.
@@ -32,50 +32,86 @@ class BookInline(admin.StackedInline):
     can_delete = False
     autocomplete_fields = ('authors', 'publisher')
 
+PRODUCT_FIELDS = (
+    'title',
+    'slug',
+    'description',
+    'price',
+    'promo_price',
+    'promo_start',
+    'promo_end',
+    'image',
+    'categories',
+    'created_at',
+    'updated_at',
+)
+
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ('title', 'product_type', 'price', 'promo_price', 'promo_start', 'promo_end','created_at')
-    list_filter = ('product_type', 'categories')
+    list_display = ('title', 'product_type', 'price', 'promo_price', 'created_at')
+    list_filter = ('product_type',)
     search_fields = ('title', 'book__isbn', 'book__authors__name')
+
+    def has_module_permission(self, request):
+        return False
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+class TypedProductAdmin(admin.ModelAdmin):
+    product_type = None
+    list_display = ('title', 'price', 'promo_price', 'promo_start', 'promo_end', 'created_at')
+    list_filter = ('categories',)
     prepopulated_fields = {'slug': ('title',)}
     filter_horizontal = ('categories',)
-    fields = (
-        'product_type',
-        'title',
-        'slug',
-        'description',
-        'price',
-        'promo_price',
-        'promo_start',
-        'promo_end',
-        'image',
-        'categories',
-        'created_at',
-        'updated_at',
-    )
+    fields = PRODUCT_FIELDS
     readonly_fields = ('created_at', 'updated_at')
-    inlines = (BookInline,)
-    def get_queryset(self, request):
-        return super().get_queryset(request).regular()
 
-@admin.register(Review)
-class ReviewAdmin(admin.ModelAdmin):
-    list_display = ('product', 'user', 'rating', 'created_at')
-    list_filter = ('rating',)
-    search_fields = ('product__title', 'user__email', 'user__username', 'comment')
-    autocomplete_fields = ('product', 'user')
-    readonly_fields = ('created_at',)
+    def get_queryset(self, request):
+        return super().get_queryset(request).regular().filter(product_type=self.product_type)
+
+    def save_model(self, request, obj, form, change):
+        obj.product_type = self.product_type
+        super().save_model(request, obj, form, change)
+
+
+@admin.register(BookProduct)
+class BookProductAdmin(TypedProductAdmin):
+    product_type = Product.ProductType.BOOK
+    search_fields = ('title', 'book__isbn', 'book__authors__name')
+    inlines = (BookInline,)
+
+class BoardGameInline(admin.StackedInline):
+    model = BoardGame
+    min_num=1
+    max_num=1
+    can_delete=False
+    autocomplete_fields = ('publisher',)
+    fields = (
+        ('min_players', 'max_players'),
+        'min_age',
+        ('min_playing_time', 'max_playing_time'),
+        'publisher',
+        'year_released',
+    )
+
+@admin.register(BoardGameProduct)
+class BoardGameProductAdmin(TypedProductAdmin):
+    product_type= Product.ProductType.BOARD_GAME
+    search_fields =('title', 'board_game__publisher__name')
+    inlines=(BoardGameInline,)
 
 class BundleInlineForm(forms.ModelForm):
     class Meta:
         model = Bundle
-        fields = (
-            'items',
-            'discount_percent',
-            'is_active',
-            'available_until'
-        )
+        fields = ('items', 'discount_percent', 'is_active', 'available_until')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -87,10 +123,20 @@ class BundleInlineForm(forms.ModelForm):
             raise forms.ValidationError('A bundle must include at least 2 products.')
         return items
 
+class BundleInlineFormSet(BaseInlineFormSet):
+    def clean(self):
+        super().clean()
+        product_type = self.instance.product_type
+        for form in self.forms:
+            items = getattr(form, 'cleaned_data', {}).get('items')
+            if items and any(item.product_type != product_type for item in items):
+                form.add_error('items', 'All included products must be of the same type as the bundle.')
+
 
 class BundleInline(admin.StackedInline):
     model = Bundle
     form = BundleInlineForm
+    formset = BundleInlineFormSet
     min_num=1
     max_num=1
     can_delete=False
@@ -176,13 +222,12 @@ class OptionalBookInline(BookInline):
 
 @admin.register(FreePDFProduct)
 class FreePDFProductAdmin(admin.ModelAdmin):
-    list_display = ('title','product_type','created_at')
-    list_filter = ('product_type','categories')
+    list_display = ('title','created_at')
+    list_filter = ('categories',)
     search_fields = ('title','book__authors__name')
     prepopulated_fields = {'slug': ('title',)}
     filter_horizontal = ('categories',)
     fields = (
-        'product_type',
         'title',
         'slug',
         'description',
@@ -204,19 +249,17 @@ class FreePDFProductAdmin(admin.ModelAdmin):
         return form
 
     def save_model(self, request, obj, form, change):
+        obj.product_type = Product.ProductType.BOOK
         obj.price = 0
         obj.promo_price=None
         obj.promo_start=None
         obj.promo_end=None
         super().save_model(request, obj, form, change)
 
-
-class BundleInlineFormSet(BaseInlineFormSet):
-    def clean(self):
-        super().clean()
-        product_type = self.instance.product_type
-        for form in self.forms:
-            items = getattr(form, 'cleaned_data', {}).get('items')
-            if items and any(item.product_type != product_type for item in items):
-                form.add_error('items', 'All included products must be of the same type as the bundle.')
-
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display =('product', 'user', 'rating', 'created_at')
+    list_filter =('rating',)
+    search_fields =('product__title', 'user__email', 'user__username', 'comment')
+    autocomplete_fields =('product', 'user')
+    readonly_fields =('created_at',)

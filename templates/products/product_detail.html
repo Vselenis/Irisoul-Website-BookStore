@@ -53,6 +53,14 @@
 											<li><span>Year</span>{{ product.book.publication_date|date:'Y' }}</li>
 										</ul>
 									</div>
+									{% elif product.board_game_details %}
+									<div class="book-detail">
+										<ul class="book-info">
+											<li><span>Players</span>{{ product.board_game.players_display }}</li>
+											<li><span>Age</span>{{ product.board_game.min_age }}+</li>
+											<li><span>Playing time</span>{{ product.board_game.playing_time_display }}</li>
+										</ul>
+									</div>
 									{% endif %}
 									<div class="text-1">
 										<p class="mb-0 product-description-text is-clamped" id="product-description">{{ product.description|linebreaksbr }}</p>
@@ -101,7 +109,7 @@
 								<div id="graphic-design-1" class="tab-pane show active">
                                     <table class="table border book-overview">
 										<tr>
-											<th>Book Title</th>
+											<th>Title</th>
 											<td>{{ product.title }}</td>
 										</tr>
 										{% if product.book_details %}
@@ -132,6 +140,27 @@
 										<tr>
 											<th>Publisher</th>
 											<td>{{ product.book.publisher.name }}</td>
+										</tr>
+										{% elif product.board_game_details %}
+										<tr>
+											<th>Players</th>
+											<td>{{ product.board_game.players_display }}</td>
+										</tr>
+										<tr>
+											<th>Age</th>
+											<td>{{ product.board_game.min_age }}+</td>
+										</tr>
+										<tr>
+											<th>Playing Time</th>
+											<td>{{ product.board_game.playing_time_display }}</td>
+										</tr>
+										<tr>
+											<th>Publisher</th>
+											<td>{{ product.board_game.publisher.name }}</td>
+										</tr>
+										<tr>
+											<th>Year Released</th>
+											<td>{{ product.board_game.year_released }}</td>
 										</tr>
 										{% endif %}
 										<tr class="tags">
@@ -211,7 +240,7 @@
 					{% if related_products %}
 					<div class="col-xl-4 mt-5 mt-xl-0">
 						<div class="widget">
-							<h4 class="widget-title">Related Books</h4>
+							<h4 class="widget-title">{{ related_title }}</h4>
 							<div class="row">
 								{% for related in related_products %}
 								<div class="col-xl-12 col-lg-6">

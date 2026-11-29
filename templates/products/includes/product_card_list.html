@@ -48,6 +48,12 @@
 												<li><span>Publisher</span>{{ product.book.publisher.name }}</li>
 												<li><span>Year</span>{{ product.book.publication_date|date:'Y' }}</li>
 											</ul>
+											{% elif product.board_game_details %}
+											<ul class="book-info">
+												<li><span>Players</span>{{ product.board_game.players_display }}</li>
+												<li><span>Age</span>{{ product.board_game.min_age }}+</li>
+												<li><span>Playing time</span>{{ product.board_game.playing_time_display }}</li>
+											</ul>
 											{% endif %}
 											<div class="d-flex">
 												{% if product.is_free_pdf %}<a href="{{ product.get_download_url }}" class="btn btn-secondary btnhover btnhover2"><i class="fas fa-download m-r10"></i> Free Download</a>{% else %}<button type="submit" form="cart-add-{{ product.pk }}" class="btn btn-secondary btnhover btnhover2"><i class="flaticon-shopping-cart-1 m-r10"></i> Add to cart</button>{% endif %}

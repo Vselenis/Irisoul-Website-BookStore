@@ -94,7 +94,7 @@ class ProductListView(ListView):
         if filters.get('offer'):
             queryset = queryset.filter(self.get_offer_filter(filters['offer']))
         return (
-            queryset.select_related('book__publisher', 'bundle')
+            queryset.select_related('book__publisher','board_game__publisher', 'bundle')
             .prefetch_related('categories', 'book__authors', 'bundle__items')
             .order_by(*self.orderings[self.sort])
         )
@@ -142,13 +142,14 @@ class ProductDetailView(DetailView):
     template_name = 'products/product_detail.html'
     context_object_name = 'product'
     product_type = None
+    related_title = 'Related Books'
     related_count = 3
 
 
     def get_queryset(self):
         return (
             with_ratings(Product.objects.filter(product_type=self.product_type))
-            .select_related('book__publisher','bundle')
+            .select_related('book__publisher','board_game__publisher','bundle')
             .prefetch_related(
                 'categories',
                 'book__authors',
@@ -198,6 +199,7 @@ class ProductDetailView(DetailView):
         context.update({
             'reviews': self.object.reviews.all(),
             'related_products': self.get_related_products(),
+            'related_title': self.related_title,
             'list_url': reverse(f'products:{self.object.product_type}-list'),
         })
         return context

@@ -91,7 +91,7 @@ class CartAddView(CartActionMixin, View):
         if item.quantity + quantity > MAX_QUANTITY:
             messages.warning(
                 request,
-                f'"{product.title}" is in your shopping cart. The maximum quantity per book is {MAX_QUANTITY}.',
+                f'"{product.title}" is in your shopping cart. The maximum quantity per item is {MAX_QUANTITY}.',
             )
         else:
             messages.success(request, f'"{product.title}" was added to your shopping cart.')
@@ -119,7 +119,7 @@ class CartUpdateView(CartActionMixin, View):
             return JsonResponse({'error': form.errors['quantity'][0]}, status=400)
         cart_item =request.user.cart_items.select_related('product__bundle').filter(product_id=product_id).first()
         if cart_item is None:
-            return JsonResponse({'error': 'This book is no longer in your shopping cart.'}, status=404)
+            return JsonResponse({'error': 'This item is no longer in your shopping cart.'}, status=404)
         if not cart_item.product.is_purchasable:
             return JsonResponse({'error': 'This product is currently unavailable.'}, status=400)
         updated = request.user.cart_items.filter(pk=cart_item.pk).update(
@@ -127,7 +127,7 @@ class CartUpdateView(CartActionMixin, View):
         )
 
         if not updated:
-            return JsonResponse({'error': 'This book is no longer in your shopping cart.'}, status=404)
+            return JsonResponse({'error': 'This item is no longer in your shopping cart.'}, status=404)
         summary = CartSummary.for_user(request.user)
         item = next(item for item in summary.items if item.product_id == product_id)
         return JsonResponse({

@@ -29,6 +29,14 @@
 		{% endfor %}
 	</div>
 	{% endif %}
+	{% if discover_games %}
+	<div class="widget">
+		<h4 class="widget-title">Games Worth Playing</h4>
+		{% for game in discover_games %}
+		{% include 'products/includes/product_card_sidebar.html' with product=game last=forloop.last %}
+		{% endfor %}
+	</div>
+	{% endif %}
 	{% if sidebar_tags %}
 	<div class="widget widget_tag_cloud">
 		<h4 class="widget-title">Tags</h4>

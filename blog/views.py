@@ -24,9 +24,9 @@ class BlogSidebarMixin:
     def get_sidebar_tags(self):
         return list(Tag.objects.filter(posts__is_published= True).distinct())
 
-    def get_discover_books(self):
+    def get_discover_products(self, product_type):
         return list(
-            Product.objects.filter(product_type=Product.ProductType.BOOK)
+            Product.objects.filter(product_type=Product.product_type)
             .available()
             .select_related('bundle')
             .prefetch_related('categories')
@@ -38,7 +38,8 @@ class BlogSidebarMixin:
         context.update({
             'sidebar_categories': self.get_sidebar_categories(),
             'sidebar_tags': self.get_sidebar_tags(),
-            'discover_books': self.get_discover_books(),
+            'discover_books': self.get_discover_products(Product.ProductType.BOOK),
+            'discover_games': self.get_discover_products(Product.ProductType.BOARD_GAME),
             'search_query': self.request.GET.get('q', '').strip(),
         })
         return context

@@ -64,7 +64,7 @@ class ProductQuerySet(models.QuerySet):
 class Product(models.Model):
     class ProductType(models.TextChoices):
         BOOK = 'book', 'Book'
-
+        BOARD_GAME = 'board_game', 'Board game'
 
     product_type = models.CharField(
         max_length=30,
@@ -189,6 +189,13 @@ class Product(models.Model):
     def book_details(self):
         try:
             return self.book
+        except ObjectDoesNotExist:
+            return None
+
+    @property
+    def board_game_details(self):
+        try:
+            return self.board_game
         except ObjectDoesNotExist:
             return None
 
@@ -364,3 +371,70 @@ class Review(models.Model):
 
     def __str__(self):
         return f'{self.user} - {self.product} ({self.rating})'
+
+
+class BookProduct(Product):
+    class Meta:
+        proxy = True
+        verbose_name = 'book'
+        verbose_name_plural = 'books'
+
+class BoardGameProduct(Product):
+    class Meta:
+        proxy = True
+        verbose_name = 'board game'
+        verbose_name_plural = 'board games'
+
+class BoardGame(models.Model):
+    product= models.OneToOneField(
+        Product,
+        on_delete = models.CASCADE,
+        primary_key=True,
+        related_name= 'board_game',
+    )
+    min_players = models.PositiveSmallIntegerField('players (minimum)', validators=[MinValueValidator(1)])
+    max_players = models.PositiveSmallIntegerField('players (maximum)', validators=[MinValueValidator(1)])
+    min_age = models.PositiveSmallIntegerField('age (minimum)', validators=[MaxValueValidator(99)])
+    min_playing_time = models.PositiveSmallIntegerField('playing time from (minutes)', validators=[MinValueValidator(1)])
+    max_playing_time = models.PositiveSmallIntegerField('playing time to (minutes)', validators=[MinValueValidator(1)])
+    publisher = models.ForeignKey(Publisher, on_delete=models.PROTECT, related_name='board_games')
+    year_released = models.PositiveSmallIntegerField(
+        'year released',
+        validators=[MinValueValidator(1800), MaxValueValidator(2100)],
+    )
+    class Meta:
+        constraints =[
+            models.CheckConstraint(
+                condition=Q(max_players__gte=F('min_players')),
+                name='board_game_players_range',
+                violation_error_message='Maximum players cannot be lower than minimum players.',
+            ),
+            models.CheckConstraint(
+                condition=Q(max_playing_time__gte=F('min_playing_time')),
+                name='board_game_playing_time_range',
+                violation_error_message='Playing time "to" cannot be lower than "from".',
+            ),
+        ]
+    def __str__(self):
+        return self.product.title
+    def clean(self):
+        super().clean()
+        errors={}
+        if self.min_players and self.max_players and self.max_players < self.min_players:
+            errors['max_players'] = 'Maximum players cannot be lower than minimum players.'
+        if self.min_playing_time and self.max_playing_time and self.max_playing_time < self.min_playing_time:
+            errors['max_playing_time']='Playing time "to" cannot be lower than "from".'
+        if errors:
+            raise ValidationError(errors)
+
+    @property
+    def players_display(self):
+        if self.min_players==self.max_players:
+            return str(self.min_players)
+        return f'{self.min_players}\u2013{self.max_players}'
+
+    @property
+    def playing_time_display(self):
+        if self.min_playing_time==self.max_playing_time:
+            return f'{self.min_playing_time} min'
+        return f'{self.min_playing_time}\u2013{self.max_playing_time} min'
