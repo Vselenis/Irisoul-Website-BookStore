@@ -20,6 +20,7 @@
 							<form method="get" action="{{ request.path }}" id="filter-form">
 								{% if view_mode == 'grid' %}<input type="hidden" name="view" value="grid">{% endif %}
 								{% if sort != 'newest' %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
+								{% if search_query %}<input type="hidden" name="q" value="{{ search_query }}">{% endif %}
 							<div class="accordion accordion-filter" id="accordionExample">
 								{% if offer_choices %}
 								<div class="accordion-item">
@@ -96,7 +97,7 @@
 					</div>
 					<div class="col-xl-9">
 						<div class="d-flex justify-content-between align-items-center">
-							<h4 class="title">{{ heading }}</h4>
+							<h4 class="title">{{ heading }}{% if search_query %} &mdash; results for &ldquo;{{ search_query }}&rdquo;{% endif %}</h4>
 							<a href="javascript:void(0);" class="btn btn-primary panel-btn">Filter</a>
 						</div>
 						<div class="filter-area m-b30">

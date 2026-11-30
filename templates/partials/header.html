@@ -127,28 +127,18 @@
 				
 				<!-- header search nav -->
 				<div class="header-search-nav">
-					<form class="header-item-search">
+					{% with current_list=request.resolver_match.url_name %}
+					<form class="header-item-search" method="get" action="{% url 'products:search' %}" role="search">
 						<div class="input-group search-input">
-							<select class="default-select">
-								<option>Category</option>
-								<option>Photography </option>
-								<option>Arts</option>
-								<option>Adventure</option>
-								<option>Action</option>
-								<option>Games</option>
-								<option>Movies</option>
-								<option>Comics</option>
-								<option>Biographies</option>
-								<option>Children’s Books</option>
-								<option>Historical</option>
-								<option>Contemporary</option>
-								<option>Classics</option>
-								<option>Education</option>
+							<select class="default-select" name="type" aria-label="Search in">
+								<option value="books">Books</option>
+								<option value="board-games"{% if current_list == 'board_game-list' %} selected{% endif %}>Board Games</option>
 							</select>
-							<input type="text" class="form-control" aria-label="Text input with dropdown button" placeholder="Search Books Here">
-							<button class="btn" type="button"><i class="flaticon-loupe"></i></button>
+							<input type="text" name="q" maxlength="100" class="form-control" aria-label="Search" placeholder="Search Items Here" value="{% if current_list == 'book-list' or current_list == 'board_game-list' %}{{ request.GET.q }}{% endif %}">
+							<button class="btn" type="submit" aria-label="Search"><i class="flaticon-loupe"></i></button>
 						</div>
 					</form>
+					{% endwith %}
 				</div>
 			</div>
 		</div>
@@ -182,10 +172,10 @@
 						<div class="logo-header logo-dark">
 							<a href="{% url 'core:home' %}"><img src="{% static 'images/logo.png' %}" alt=""></a>
 						</div>
-						<form class="search-input">
+						<form class="search-input" method="get" action="{% url 'products:search' %}" role="search">
 							<div class="input-group">
-								<input type="text" class="form-control" aria-label="Text input with dropdown button" placeholder="Search Books Here">
-								<button class="btn" type="button"><i class="flaticon-loupe"></i></button>
+								<input type="text" name="q" maxlength="100" class="form-control" aria-label="Search" placeholder="Search Items Here">
+								<button class="btn" type="submit" aria-label="Search"><i class="flaticon-loupe"></i></button>
 							</div>
 						</form>
 						<ul class="nav navbar-nav">

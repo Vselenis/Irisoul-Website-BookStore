@@ -26,7 +26,7 @@ class BlogSidebarMixin:
 
     def get_discover_products(self, product_type):
         return list(
-            Product.objects.filter(product_type=Product.product_type)
+            Product.objects.filter(product_type=product_type)
             .available()
             .select_related('bundle')
             .prefetch_related('categories')

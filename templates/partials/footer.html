@@ -1,80 +1,65 @@
 {% load static %}
 		<!-- Footer -->
 		<footer class="site-footer style-1">
-			
+
 			<!-- Footer Top -->
 			<div class="footer-top">
 				<div class="container">
 					<div class="row">
-						<div class="col-xl-3 col-lg-12">
+						<div class="col-xl-3 col-lg-12{% if animate %} wow fadeInUp{% endif %}"{% if animate %} data-wow-delay="0.1s"{% endif %}>
 							<div class="widget widget_about">
 								<div class="footer-logo logo-white">
-									<a href="{% url 'core:home' %}"><img src="{% static 'images/logo.png' %}" alt=""></a> 
+									<a href="{% url 'core:home' %}"><img src="{% static 'images/logo.png' %}" alt="IriSoul"></a>
 								</div>
-								<p class="text">Bookland is a Book Store Ecommerce Website Template by DexignZone lorem ipsum dolor sit</p>
-								<div class="dz-social-icon style-1">
-									<ul>
-										<li><a href="https://www.facebook.com/dexignzone" target="_blank" ><i class="fa-brands fa-facebook-f"></i></a></li>
-										<li><a href="https://www.youtube.com/channel/UCGL8V6uxNNMRrk3oZfVct1g" target="_blank"><i class="fa-brands fa-youtube"></i></a></li>
-										<li><a href="https://www.linkedin.com/showcase/3686700/admin/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
-										<li><a href="https://www.instagram.com/website_templates__/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-									</ul>
-								</div>
+								<p class="text">IriSoul is an online store for books and board games &ndash; stories to read and games to share. </p>
 							</div>
 						</div>
-						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-4 col-4">
+						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-4 col-4{% if animate %} wow fadeInUp{% endif %}"{% if animate %} data-wow-delay="0.2s"{% endif %}>
 							<div class="widget widget_services">
-								<h5 class="footer-title">Our Links</h5>
+								<h5 class="footer-title">Discover</h5>
 								<ul>
-									<li><a href="{% url 'core:about' %}">About us</a></li>
-									<li><a href="{% url 'core:contact' %}">Contact us</a></li>
+									<li><a href="{% url 'products:book-list' %}">Books</a></li>
+									<li><a href="{% url 'products:board_game-list' %}">Board Games</a></li>
+									<li><a href="{% url 'blog:post-list' %}">Blog</a></li>
+								</ul>
+							</div>
+						</div>
+						<div class="col-xl-2 col-lg-3 col-sm-4 col-4{% if animate %} wow fadeInUp{% endif %}"{% if animate %} data-wow-delay="0.3s"{% endif %}>
+							<div class="widget widget_services">
+								<h5 class="footer-title">IriSoul</h5>
+								<ul>
+									<li><a href="{% url 'core:about' %}">About Us</a></li>
 									<li><a href="{% url 'core:terms-privacy' %}#privacy-policy">Privacy Policy</a></li>
 									<li><a href="{% url 'core:terms-privacy' %}#terms-and-conditions">Terms and Conditions</a></li>
-									<li><a href="pricing.html">Pricing Table</a></li>
 								</ul>
 							</div>
 						</div>
-						<div class="col-xl-2 col-lg-3 col-sm-4 col-4">
+						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-4 col-4{% if animate %} wow fadeInUp{% endif %}"{% if animate %} data-wow-delay="0.4s"{% endif %}>
 							<div class="widget widget_services">
-								<h5 class="footer-title">Bookland ?</h5>
+								<h5 class="footer-title">My Account</h5>
 								<ul>
-									<li><a href="{% url 'core:home' %}">Bookland</a></li>
-									<li><a href="services.html">Services</a></li>
-									<li><a href="books-detail.html">Book Details</a></li>
-									<li><a href="{% url 'blog:post-list' %}">Blog</a></li>
-									<li><a href="{% url 'products:book-list' %}">Shop</a></li>
-								</ul>   
-							</div>
-						</div>
-						<div class="col-xl-2 col-lg-3 col-md-4 col-sm-4 col-4">
-							<div class="widget widget_services">
-								<h5 class="footer-title">Resources</h5>
-								<ul>
-									<li><a href="services.html">Download</a></li>
-									<li><a href="help-desk.html">Help Center</a></li>
-									<li><a href="shop-cart.html">Shop Cart</a></li>
-									<li><a href="{% url 'accounts:login' %}">Login</a></li>
-									<li><a href="about-us.html">Partner</a></li>
+									<li><a href="{% url 'accounts:profile' %}">Profile</a></li>
+									<li><a href="{% url 'wishlist:wishlist' %}">Wishlist</a></li>
+									<li><a href="{% url 'cart:cart' %}">Shopping Cart</a></li>
+									{% if not user.is_authenticated %}
+									<li><a href="{% url 'accounts:login' %}">Login / Register</a></li>
+									{% endif %}
 								</ul>
 							</div>
 						</div>
-						<div class="col-xl-3 col-lg-3 col-md-12 col-sm-12">
+						<div class="col-xl-3 col-lg-3 col-md-12 col-sm-12{% if animate %} wow fadeInUp{% endif %}"{% if animate %} data-wow-delay="0.5s"{% endif %}>
 							<div class="widget widget_getintuch">
 								<h5 class="footer-title">Get in Touch With Us</h5>
 								<ul>
 									<li>
 										<i class="flaticon-placeholder"></i>
-										<span>832  Thompson Drive, San Fransisco CA 94107,US</span>
+										<span><a href="{% url 'core:contact' %}">15&ndash;17 Tintyava Street, 1113 Sofia, Bulgaria</a></span>
 									</li>
 									<li>
-										<i class="flaticon-phone"></i>
-										<span>+123 345123 556<br>
-										+123 345123 556</span>
-									</li>
-									<li>
-										<i class="flaticon-email"></i> 
-										<span>support@bookland.id<br>
-										info@bookland.id</span>
+										<i class="flaticon-email"></i>
+										<span><a href="mailto:info@irisoul.com">info@irisoul.com</a> <br>
+										<a href="mailto:support@irisoul.com">support@irisoul.com</a> <br>
+										<a href="mailto:partner@irisoul.com">partner@irisoul.com</a> </span>
 									</li>
 								</ul>
 							</div>
@@ -83,21 +68,16 @@
 				</div>
 			</div>
 			<!-- Footer Top End -->
-			
 			<!-- Footer Bottom -->
 			<div class="footer-bottom">
 				<div class="container">
 					<div class="row fb-inner">
-						<div class="col-lg-6 col-md-12 text-start"> 
-							<p class="copyright-text">Bookland Book Store Ecommerce Website - © <span class="current-year">2024</span> All Rights Reserved</p>
-						</div>
-						<div class="col-lg-6 col-md-12 text-end"> 
-							<p>Made with <span class="heart"></span> by <a href="https://dexignzone.com/">DexignZone</a></p>
+						<div class="col-lg-6 col-md-12 text-start">
+							<p class="copyright-text">IriSoul Book Store Website - © <span class="current-year">2026</span> All Rights Reserved</p>
 						</div>
 					</div>
 				</div>
 			</div>
 			<!-- Footer Bottom End -->
-			
 		</footer>
 		<!-- Footer End -->

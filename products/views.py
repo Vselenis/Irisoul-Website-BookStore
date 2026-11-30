@@ -9,9 +9,10 @@ from django.contrib.auth.views import redirect_to_login
 from django.http import FileResponse, Http404
 from django.utils import timezone
 from django.views import View
+from django.utils.http import urlencode
 
 from .forms import ProductFilterForm,ReviewForm
-from .models import Category, Product,Review,promo_active_q
+from .models import Category, Product,Review,promo_active_q, Author
 
 
 # Create your views here.
@@ -93,6 +94,11 @@ class ProductListView(ListView):
             queryset = queryset.filter(avg_rating__lte=filters['max_rating'])
         if filters.get('offer'):
             queryset = queryset.filter(self.get_offer_filter(filters['offer']))
+        if filters.get('q'):
+            queryset = queryset.filter(
+                Q(title__icontains=filters['q'])
+                | Exists(Author.objects.filter(books__product=OuterRef('pk'), name__icontains=filters['q']))
+            )
         return (
             queryset.select_related('book__publisher','board_game__publisher', 'bundle')
             .prefetch_related('categories', 'book__authors', 'bundle__items')
@@ -126,6 +132,7 @@ class ProductListView(ListView):
             'selected_categories': filters.get('category') or [],
             'offer_choices': self.offer_choices,
             'selected_offers': filters.get('offer') or [],
+            'search_query': filters.get('q') or '',
             'price_bounds': {'min': price_min, 'max': price_max},
             'rating_active': filters.get('min_rating') is not None or filters.get('max_rating') is not None,
             'page_range': context['paginator'].get_elided_page_range(
@@ -242,3 +249,16 @@ class FreePDFDownloadView(View):
         except FileNotFoundError:
             raise Http404('The PDF file is not available.')
         return FileResponse(file, as_attachment=True, filename=f'{product.slug}.pdf', content_type='application/pdf')
+
+class ProductSearchView(View):
+    targets = {
+        'books': 'products:book-list',
+        'board-games': 'products:board_game-list',
+    }
+    def get(self, request):
+        target = self.targets.get(request.GET.get('type'), self.targets['books'])
+        query = request.GET.get('q', '').strip()[:100]
+        url = reverse(target)
+        if query:
+            url = f'{url}?{urlencode({"q": query})}'
+        return redirect(url)

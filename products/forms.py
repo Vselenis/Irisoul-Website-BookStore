@@ -17,6 +17,7 @@ class ProductFilterForm(forms.Form):
     min_rating = forms.DecimalField(required=False, min_value=0, max_value=5, max_digits=3, decimal_places=2)
     max_rating = forms.DecimalField(required=False, min_value=0, max_value=5, max_digits=3, decimal_places=2)
     offer = forms.MultipleChoiceField(required=False)
+    q = forms.CharField(required=False, max_length=100)
     sort = forms.ChoiceField(choices=SORT_CHOICES, required=False)
 
     def __init__(self, *args, categories=(), offers=(),  **kwargs):
