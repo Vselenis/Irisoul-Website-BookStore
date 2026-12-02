@@ -1,0 +1,26 @@
+{% if products %}
+<section class="content-inner-1 home-products{% if grey %} bg-grey reccomend{% endif %}">
+	<div class="container">
+		<div class="section-head book-align">
+			<h2 class="title mb-0">{{ title }}</h2>
+			<div class="pagination-align style-1">
+				<div class="swiper-button-prev"><i class="fa-solid fa-angle-left"></i></div>
+				<div class="swiper-pagination-two"></div>
+				<div class="swiper-button-next"><i class="fa-solid fa-angle-right"></i></div>
+			</div>
+		</div>
+		<div class="swiper-container home-products-swiper overflow-hidden">
+			<div class="swiper-wrapper">
+				{% for product in products %}
+				{% include 'core/includes/home_product_card.html' %}
+				{% endfor %}
+			</div>
+		</div>
+		{% for product in products %}
+		{% if not product.is_free_pdf %}
+		{% include 'cart/includes/add_form.html' %}
+		{% endif %}
+		{% endfor %}
+	</div>
+</section>
+{% endif %}

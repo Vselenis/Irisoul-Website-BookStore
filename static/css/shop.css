@@ -1,0 +1,146 @@
+.dz-shop-card .dz-tags {
+	flex-wrap: wrap;
+}
+
+.dz-shop-card.style-2 .dz-para {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	overflow: hidden;
+}
+
+.pagination.style-1 {
+	flex-wrap: wrap;
+	row-gap: 5px;
+}
+
+.product-description-text.is-clamped {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 6;
+	overflow: hidden;
+}
+
+.description-toggle {
+	display: inline-block;
+	margin-top: 10px;
+	font-weight: 600;
+	color: var(--primary);
+}
+
+.comment-list .comment-meta {
+	display: block;
+	margin-bottom: 8px;
+	font-size: 14px;
+	color: #AAAAAA;
+}
+
+.comment-list .dz-rating {
+	display: flex;
+	margin-bottom: 10px;
+}
+
+.comment-list .dz-rating li {
+	margin-right: 4px;
+}
+
+.comment-author .review-avatar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #F0EEFF;
+	color: var(--secondary);
+	font-size: 34px;
+}
+
+.comment-respond .comment-form .comment-form-rating {
+	width: 100%;
+	padding-left: 10px;
+	padding-right: 10px;
+	margin-bottom: 20px;
+}
+
+.review-rating {
+	position: relative;
+	display: inline-flex;
+	flex-direction: row-reverse;
+}
+
+.review-rating input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.review-rating label {
+	padding: 0 3px;
+	font-size: 26px;
+	line-height: 1;
+	color: rgba(151, 151, 159, 0.39);
+	cursor: pointer;
+}
+
+.review-rating input:checked ~ label {
+	color: #ffa808;
+}
+
+.review-rating:hover input:checked ~ label {
+	color: rgba(151, 151, 159, 0.39);
+}
+
+.review-rating:hover label:hover,
+.review-rating:hover label:hover ~ label {
+	color: #ffa808;
+}
+
+.review-rating input:focus-visible + label {
+	outline: 2px solid var(--primary);
+	outline-offset: 2px;
+}
+
+.dz-shop-card.style-1 .dz-media {
+	aspect-ratio: 2 / 3;
+	overflow: hidden;
+	border-radius: var(--border-radius-base);
+	background-color: #f0f0f0;
+}
+
+.dz-shop-card.style-1 .dz-media > a {
+	display: block;
+	height: 100%;
+}
+
+.dz-shop-card.style-1 .dz-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+}
+
+.dz-shop-card.style-1 .dz-media.media-fit img {
+	object-fit: contain;
+}
+
+.dz-shop-card.style-1 .dz-content .title {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	overflow: hidden;
+	line-height: 1.3;
+	min-height: 2.6em;
+}
+
+.dz-shop-card.style-1 .dz-content .dz-tags {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.dz-shop-card.style-1 .product-label {
+	position: absolute;
+	top: 30px;
+	left: 30px;
+	z-index: 2;
+}
+

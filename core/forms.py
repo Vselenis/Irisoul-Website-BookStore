@@ -15,3 +15,6 @@ class ContactForm(forms.ModelForm):
             'phone': forms.TextInput(attrs={'type': 'tel', 'class': 'form-control', 'placeholder': 'Phone Number'}),
             'message': forms.Textarea(attrs={'rows': 5, 'class': 'form-control', 'placeholder': 'Message'}),
         }
+
+class NewsletterForm(forms.Form):
+    email = forms.EmailField(max_length= 254)

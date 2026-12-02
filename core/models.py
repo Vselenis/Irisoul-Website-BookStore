@@ -22,3 +22,19 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f'{self.full_name} - {self.email}'
+
+class Subscriber(models.Model):
+    email = models.EmailField(unique=True)
+    is_active= models.BooleanField(default=True)
+    created_at= models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name ='newsletter subscriber'
+
+    def __str__(self):
+        return self.email
+
+    def clean(self):
+        super().clean()
+        self.email = self.email.strip().lower()

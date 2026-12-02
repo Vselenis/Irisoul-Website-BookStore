@@ -1,0 +1,21 @@
+<div class="swiper-slide">
+	<div class="books-card">
+		<div class="dz-media">
+			<a href="{{ bundle.get_absolute_url }}"><img src="{{ bundle.image.url }}" alt="{{ bundle.title }}"></a>
+		</div>
+		<div class="dz-content">
+			<h5 class="title mb-0"><a href="{{ bundle.get_absolute_url }}">{{ bundle.title }}</a></h5>
+			<div class="dz-meta">
+				<ul>
+					<li>Christmas Bundle</li>
+				</ul>
+			</div>
+			<div class="book-footer">
+				<div class="price">
+					<span class="price-num">{{ bundle.current_price }}&nbsp;€</span>
+					{% if bundle.has_promo %}<del>{{ bundle.price }}&nbsp;€</del>{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

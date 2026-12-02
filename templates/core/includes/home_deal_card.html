@@ -1,0 +1,29 @@
+<div class="swiper-slide">
+	<div class="books-card style-2">
+		<div class="dz-media{% if product.product_type == 'board_game' %} media-fit{% endif %}">
+			<a href="{{ product.get_absolute_url }}"><img src="{{ product.image.url }}" alt="{{ product.title }}"></a>
+		</div>
+		<div class="dz-content">
+			<h6 class="sub-title">DECEMBER DEAL</h6>
+			<h2 class="title">{{ product.title }}</h2>
+			<ul class="dz-tags">
+				{% if product.book_details %}
+				<li>{{ product.book.authors.all|join:', ' }}</li>
+				{% endif %}
+				{% for category in product.categories.all %}
+				<li>{{ category.name }}</li>
+				{% endfor %}
+			</ul>
+			<p class="text">{{ product.description|truncatewords:35 }}</p>
+			<div class="price">
+				<span class="price-num">{{ product.current_price }}&nbsp;€</span>
+				<del>{{ product.price }}&nbsp;€</del>
+				<span class="badge">{{ product.discount_percent }}% OFF</span>
+			</div>
+			<div class="bookcard-footer">
+				<button type="submit" form="cart-add-{{ product.pk }}" class="btn btn-primary btnhover m-t15 m-r10">Add to cart</button>
+				<a href="{{ product.get_absolute_url }}" class="btn btn-outline-secondary btnhover m-t15">See Details</a>
+			</div>
+		</div>
+	</div>
+</div>

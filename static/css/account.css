@@ -1,0 +1,35 @@
+.shop-account .account-list .account-logout {
+	width: 100%;
+	padding: 15px 20px;
+	display: inline-block;
+	border: 0;
+	border-top: 1px solid #eee;
+	border-left: 3px solid rgba(0, 0, 0, 0);
+	background: transparent;
+	color: #232323;
+	font: inherit;
+	text-align: left;
+}
+
+.shop-account .account-list .account-logout:hover {
+	background: #eaa4511a;
+	border-left-color: var(--primary);
+}
+
+.shop-account .account-list .account-logout i {
+	color: var(--primary);
+	margin-right: 10px;
+}
+
+.check-tbl .product-item-close button {
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 6px;
+	background: var(--bs-danger);
+	display: inline-block;
+	color: #fff;
+	text-align: center;
+	line-height: 40px;
+}

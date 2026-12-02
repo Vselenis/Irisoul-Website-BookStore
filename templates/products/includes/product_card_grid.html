@@ -1,12 +1,12 @@
 							<div class="col-book style-2">
 								<div class="dz-shop-card style-1">
-									<div class="dz-media">
+									<div class="dz-media{% if product.product_type == 'board_game' %} media-fit{% endif %}">
 										<a href="{{ product.get_absolute_url }}"><img src="{{ product.image.url }}" alt="{{ product.title }}"></a>
 									</div>
 									{% include 'wishlist/includes/heart.html' with classes='bookmark-btn style-2' %}
 									<div class="dz-content">
-										{% if product.is_bundle %}<span class="badge bg-primary m-b10">Christmas Bundle</span>{% elif product.is_free_pdf %}<span class="badge bg-primary m-b10">Free PDF</span>{% endif %}
-										<h5 class="title"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h5>
+										{% if product.is_bundle %}<span class="badge bg-primary product-label">Christmas Bundle</span>{% elif product.is_free_pdf %}<span class="badge bg-primary product-label">Free PDF</span>{% endif %}
+										<h5 class="title" title="{{ product.title }}"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h5>
 										<ul class="dz-tags">
 											{% for category in product.categories.all %}
 											<li><a href="?category={{ category.slug }}&amp;view=grid">{{ category.name|upper }}{% if not forloop.last %},{% endif %}</a></li>

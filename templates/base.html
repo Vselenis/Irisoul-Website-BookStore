@@ -7,19 +7,19 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="keywords" content="" />
-	<meta name="author" content="DexignZone" />
+	<meta name="author" content="IriSoul" />
 	<meta name="robots" content="" />
-	<meta name="description" content="Bookland-Book Store Ecommerce Website"/>
-	<meta property="og:title" content="Bookland-Book Store Ecommerce Website"/>
-	<meta property="og:description" content="Bookland-Book Store Ecommerce Website"/>
-	<meta property="og:image" content="https://makaanlelo.com/tf_products_007/bookland/xhtml/social-image.png"/>
+	<meta name="description" content="IriSoul - an online store for books and board games: stories to read and games to share."/>
+	<meta property="og:title" content="IriSoul &ndash; Books &amp; Board Games"/>
+	<meta property="og:description" content="IriSoul - an online store for books and board games: stories to read and games to share."/>
+	<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/logo.png' %}"/>
 	<meta name="format-detection" content="telephone=no">
 	
 	<!-- FAVICONS ICON -->
-	<link rel="icon" type="image/x-icon" href="{% static 'images/favicon.png' %}"/>
+	<link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}"/>
 	
 	<!-- PAGE TITLE HERE -->
-	<title>{% block title %}Bookland Book Store Ecommerce Website{% endblock %}</title>
+	<title>{% block title %}IriSoul &ndash; Books &amp; Board Games{% endblock %}</title>
 	
 	<!-- MOBILE SPECIFIC -->
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -55,6 +55,8 @@
 	{% block header %}{% include 'partials/header.html' %}{% endblock %}
 	
 	{% block content %}{% endblock %}
+	
+	{% block newsletter %}{% include 'partials/bottom_sections.html' %}{% endblock %}
 	
 	{% block footer %}{% include 'partials/footer.html' %}{% endblock %}
 	
