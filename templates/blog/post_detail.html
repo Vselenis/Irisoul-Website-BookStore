@@ -72,6 +72,9 @@
 							{% endfor %}
 						</div>
 						{% endif %}
+						{% for message in messages %}
+						<div class="alert {% if message.level_tag == 'error' %}alert-danger{% elif message.level_tag == 'warning' %}alert-warning{% else %}alert-success{% endif %} m-b20">{{ message }}</div>
+						{% endfor %}
 						<div class="clear" id="comment-list">
 							<div class="post-comments comments-area style-1 clearfix">
 								<h4 class="comments-title">{{ comment_count }} COMMENT{{ comment_count|pluralize:'S' }}</h4>

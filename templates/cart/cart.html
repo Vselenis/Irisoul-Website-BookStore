@@ -62,7 +62,7 @@
 							</table>
 						</div>
 						{% for item in items %}
-						<form id="cart-remove-{{ item.pk }}" method="post" action="{% url 'cart:remove' item.product_id %}">
+						<form id="cart-remove-{{ item.pk }}" method="post" action="{% url 'cart:remove' item.product_id %}" data-confirm="Remove &ldquo;{{ item.product.title }}&rdquo; from your cart?">
 							{% csrf_token %}
 						</form>
 						{% endfor %}

@@ -1,0 +1,14 @@
+<div class="comment-body">
+	<form method="post" action="{% url 'blog:comment-edit' form.instance.pk %}#comment-{{ form.instance.pk }}" class="comment-form owner-edit-form" novalidate>
+		{% csrf_token %}
+		<div class="owner-edit-subject">
+			{{ form.post_title.label_tag }}
+			{{ form.post_title }}
+		</div>
+		<p class="comment-form-comment">{{ form.content }}{% for error in form.content.errors %}<span class="invalid-feedback d-block">{{ error }}</span>{% endfor %}</p>
+		<div class="owner-edit-buttons">
+			<button type="submit" class="btn btn-primary btnhover btn-sm">Save Changes</button>
+			<a href="{{ form.instance.post.get_absolute_url }}#comment-{{ form.instance.pk }}" class="btn btn-outline-secondary btn-sm">Cancel</a>
+		</div>
+	</form>
+</div>

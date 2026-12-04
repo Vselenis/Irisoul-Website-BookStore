@@ -4,16 +4,18 @@ from django.db.models import Avg, Count, Exists, Max, Min, OuterRef,Prefetch,Q
 from django.db.models.functions import Coalesce, Round
 from django.shortcuts import redirect, render,get_object_or_404
 from django.urls import reverse
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, DeleteView, UpdateView
 from django.contrib.auth.views import redirect_to_login
 from django.http import FileResponse, Http404
 from django.utils import timezone
 from django.views import View
 from django.utils.http import urlencode
 
-from .forms import ProductFilterForm,ReviewForm
+from .forms import ProductFilterForm,ReviewForm,ReviewEditForm
 from .models import Category, Product,Review,promo_active_q, Author
 
+from core.mixins import InlineEditMixin, OwnerDeleteMixin
+from django.contrib.messages.views import SuccessMessageMixin
 
 # Create your views here.
 def with_ratings(queryset):
@@ -197,8 +199,23 @@ class ProductDetailView(DetailView):
         user = self.request.user
         return user.is_authenticated and any(review.user_id == user.pk for review in self.object.reviews.all())
 
+    def get_edit_form(self):
+        value=self.request.GET.get('edit_review', '')
+        user=self.request.user
+
+        if not user.is_authenticated or not value.isdigit():
+            return None
+
+        review =next(
+            (review for review in self.object.reviews.all() if review.pk == int(value) and review.user_id == user.pk),
+            None,
+        )
+
+        return ReviewEditForm(instance=review) if review else None
 
     def get_context_data(self, **kwargs):
+        if 'edit_form' not in kwargs:
+            kwargs['edit_form'] = self.get_edit_form()
         kwargs.setdefault('form', ReviewForm())
         kwargs.setdefault('login_required', False)
         kwargs.setdefault('already_reviewed', self.has_reviewed())
@@ -262,3 +279,34 @@ class ProductSearchView(View):
         if query:
             url = f'{url}?{urlencode({"q": query})}'
         return redirect(url)
+
+
+class ReviewOwnerMixin:
+    model = Review
+    def get_queryset(self):
+        return super().get_queryset().select_related('product')
+
+    def get_product_url(self):
+        return f'{self.object.product.get_absolute_url()}#reviews'
+
+
+class ReviewUpdateView(ReviewOwnerMixin, InlineEditMixin, SuccessMessageMixin, UpdateView):
+    form_class=ReviewEditForm
+    edit_param='edit_review'
+    success_message='Your review has been updated.'
+
+    def get_parent(self):
+        return self.object.product
+
+
+    def get_anchor(self):
+        return '#reviews'
+
+
+class ReviewDeleteView(ReviewOwnerMixin, OwnerDeleteMixin, SuccessMessageMixin, DeleteView):
+    success_message= 'Your review has been deleted.'
+
+
+    def get_success_url(self):
+        return self.get_product_url()
+

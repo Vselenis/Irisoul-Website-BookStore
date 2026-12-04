@@ -176,11 +176,17 @@
 								<div id="developement-1" class="tab-pane">
                                     <div class="clear" id="comment-list">
 										<div class="post-comments comments-area style-1 clearfix">
+											{% for message in messages %}
+											<div class="alert {% if message.level_tag == 'error' %}alert-danger{% elif message.level_tag == 'warning' %}alert-warning{% else %}alert-success{% endif %} m-b20">{{ message }}</div>
+											{% endfor %}
 											<h4 class="comments-title">{{ product.review_count }} REVIEW{{ product.review_count|pluralize:'S' }}</h4>
 											<div id="comment">
 												<ol class="comment-list">
 													{% for review in reviews %}
 													<li class="comment depth-1" id="comment-{{ review.pk }}">
+														{% if edit_form and edit_form.instance.pk == review.pk %}
+														{% include 'products/includes/review_edit_form.html' with form=edit_form %}
+														{% else %}
 														<div class="comment-body">
 															<div class="comment-author vcard">
 																<span class="avatar review-avatar"><i class="fa-solid fa-user"></i></span>
@@ -193,7 +199,12 @@
 															<div class="comment-content dlab-page-text">
 																<p>{{ review.comment|linebreaksbr }}</p>
 															</div>
+															{% if review.user_id == user.pk %}
+															{% url 'products:review-edit' review.pk as edit_url %}{% url 'products:review-delete' review.pk as delete_url %}
+															{% include 'partials/owner_actions.html' with confirm_message='Delete your review? This cannot be undone.' %}
+															{% endif %}
 														</div>
+														{% endif %}
 													</li>
 													{% endfor %}
 											 </ol>
@@ -210,15 +221,7 @@
 												<form method="post" action="{{ request.path }}#reviews" id="comments_form" class="comment-form" novalidate>
 													{% csrf_token %}
 													<div class="comment-form-rating">
-														<div class="review-rating">
-															{% for value in '54321' %}
-															<input type="radio" name="rating" value="{{ value }}" id="rating-{{ value }}"{% if form.rating.value|stringformat:'s' == value %} checked{% endif %}>
-															<label for="rating-{{ value }}" title="{{ value }}"><i class="flaticon-star"></i></label>
-															{% endfor %}
-														</div>
-														{% for error in form.rating.errors %}
-														<div class="invalid-feedback d-block">{{ error }}</div>
-														{% endfor %}
+														{% include 'products/includes/review_rating_field.html' with id_prefix='rating' %}
 													</div>
 													<p class="comment-form-comment"><textarea id="comments" placeholder="Type Comment Here" class="form-control4" name="comment" cols="45" rows="3" required="required">{{ form.comment.value|default_if_none:'' }}</textarea>{% for error in form.comment.errors %}<span class="invalid-feedback d-block">{{ error }}</span>{% endfor %}</p>
 												   <p class="col-md-12 col-sm-12 col-xs-12 form-submit">

@@ -36,3 +36,27 @@ class ReviewForm(forms.ModelForm):
         model=Review
         fields=['rating', 'comment']
         error_messages={'comment': {'required': 'Please write a comment.'}}
+
+
+class ReviewEditForm(ReviewForm):
+
+    product_title = forms.CharField(
+        label = 'Review of',
+        required=False,
+        disabled=True,
+        widget = forms.TextInput(attrs={'class': 'form-control'}),
+    )
+    field_order=['product_title', 'rating', 'comment']
+
+    class Meta(ReviewForm.Meta):
+        labels={
+            'comment': 'Your review'
+        }
+        widgets={
+            'comment': forms.Textarea(attrs={'class': 'form-control4', 'rows': 4, 'placeholder': 'Write your review'}),
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['product_title'].initial = self.instance.product.title

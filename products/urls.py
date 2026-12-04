@@ -1,12 +1,14 @@
 from django.urls import path
 
 from .models import Product
-from .views import ProductListView, ProductDetailView, FreePDFDownloadView, ProductSearchView
+from .views import ProductListView, ProductDetailView, FreePDFDownloadView, ProductSearchView, ReviewDeleteView, ReviewUpdateView
 
 app_name = 'products'
 
 urlpatterns = [
     path('search/', ProductSearchView.as_view(), name= 'search'),
+    path('reviews/<int:pk>/edit/', ReviewUpdateView.as_view(), name='review-edit'),
+    path('reviews/<int:pk>/delete/', ReviewDeleteView.as_view(), name='review-delete'),
     path(
         'books/',
         ProductListView.as_view(

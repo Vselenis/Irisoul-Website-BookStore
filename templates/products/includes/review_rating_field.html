@@ -1,0 +1,9 @@
+<div class="review-rating">
+	{% for value in '54321' %}
+	<input type="radio" name="rating" value="{{ value }}" id="{{ id_prefix }}-{{ value }}"{% if form.rating.value|stringformat:'s' == value %} checked{% endif %}>
+	<label for="{{ id_prefix }}-{{ value }}" title="{{ value }}"><i class="flaticon-star"></i></label>
+	{% endfor %}
+</div>
+{% for error in form.rating.errors %}
+<div class="invalid-feedback d-block">{{ error }}</div>
+{% endfor %}

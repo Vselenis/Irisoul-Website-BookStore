@@ -1,0 +1,17 @@
+<div class="comment-body">
+	<form method="post" action="{% url 'products:review-edit' form.instance.pk %}#reviews" class="comment-form owner-edit-form" novalidate>
+		{% csrf_token %}
+		<div class="owner-edit-subject">
+			{{ form.product_title.label_tag }}
+			{{ form.product_title }}
+		</div>
+		<div class="comment-form-rating">
+			{% include 'products/includes/review_rating_field.html' with id_prefix='edit-rating' %}
+		</div>
+		<p class="comment-form-comment">{{ form.comment }}{% for error in form.comment.errors %}<span class="invalid-feedback d-block">{{ error }}</span>{% endfor %}</p>
+		<div class="owner-edit-buttons">
+			<button type="submit" class="btn btn-primary btnhover btn-sm">Save Changes</button>
+			<a href="{{ form.instance.product.get_absolute_url }}#reviews" class="btn btn-outline-secondary btn-sm">Cancel</a>
+		</div>
+	</form>
+</div>

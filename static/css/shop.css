@@ -144,3 +144,41 @@
 	z-index: 2;
 }
 
+.owner-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 10px;
+	font-size: 14px;
+}
+
+.owner-actions form {
+	margin: 0;
+}
+
+.owner-action {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--primary);
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.owner-action:hover {
+	text-decoration: underline;
+}
+
+.owner-edit-form .owner-edit-subject {
+	margin-bottom: 15px;
+}
+
+.owner-edit-form .owner-edit-subject .form-control:disabled {
+	background-color: #f0f0f0;
+	cursor: not-allowed;
+}
+
+.owner-edit-buttons {
+	display: flex;
+	gap: 10px;
+}

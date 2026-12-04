@@ -1,3 +1,6 @@
+{% if edit_form and edit_form.instance.pk == comment.pk %}
+{% include 'blog/includes/comment_edit_form.html' with form=edit_form %}
+{% else %}
 <div class="comment-body">
 	<div class="comment-author vcard">
 		<span class="avatar review-avatar"><i class="fa-solid fa-user"></i></span>
@@ -9,6 +12,14 @@
 	<div class="comment-content dz-page-text">
 		{{ comment.content|linebreaks }}
 	</div>
+	{% if comment.user_id == user.pk %}
+	{% url 'blog:comment-edit' comment.pk as edit_url %}{% url 'blog:comment-delete' comment.pk as delete_url %}
+	{% if not comment.parent_id and comment.replies.all %}
+	{% include 'partials/owner_actions.html' with confirm_message='Delete your comment? Its replies will be deleted too.' %}
+	{% else %}
+	{% include 'partials/owner_actions.html' with confirm_message='Delete your comment?' %}
+	{% endif %}
+	{% endif %}
 	<div class="reply">
 		{% if user.is_authenticated %}
 		<a rel="nofollow" class="comment-reply-link" href="?reply_to={{ comment.pk }}#respond"><i class="fa fa-reply"></i> Reply</a>
@@ -17,3 +28,4 @@
 		{% endif %}
 	</div>
 </div>
+{% endif %}

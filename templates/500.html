@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block header %}{% endblock %}
+
+{% block content %}
+	<div class="error-page overlay-secondary-dark" style="background-image: url({% static 'images/background/bg3.jpg' %});">
+		<div class="error-inner text-center">
+			<div class="dz_error" data-text="500">500</div>
+			<h2 class="error-head">Something went wrong on our side. Please try again later.</h2>
+			<a href="{% url 'core:home' %}" class="btn btn-primary btn-border btnhover white-border">BACK TO HOMEPAGE</a>
+		</div>
+	</div>
+{% endblock %}
+
+{% block newsletter %}{% endblock %}
+
+{% block footer %}{% endblock %}

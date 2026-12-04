@@ -1,11 +1,12 @@
 from django.db.models import Count, Prefetch, Q
 from django.shortcuts import redirect, render
-from django.views.generic import DetailView, ListView
+from django.views.generic import DetailView, ListView, DeleteView,UpdateView
+from django.contrib.messages.views import SuccessMessageMixin
 
 from products.models import Product
+from core.mixins import InlineEditMixin, OwnerDeleteMixin
 
-
-from .forms import CommentForm
+from .forms import CommentForm, CommentEditForm
 from .models import Category, Comment, Post, Tag
 
 # Create your views here.
@@ -109,7 +110,16 @@ class PostDetailView(BlogSidebarMixin, DetailView):
 
         return self.object.comments.select_related('user').filter(pk=value).first()
 
+    def get_edit_form(self):
+        value=self.request.GET.get('edit_comment', '')
+        if not self.request.user.is_authenticated or not value.isdigit():
+            return None
+        comment=self.object.comments.filter(pk=value, user=self.request.user).first()
+        return CommentEditForm(instance=comment) if comment else None
+
     def get_context_data(self, **kwargs):
+        if 'edit_form' not in kwargs:
+            kwargs['edit_form']=self.get_edit_form()
         kwargs.setdefault('form', CommentForm())
         if 'reply_to' not in kwargs:
             kwargs['reply_to'] = self.get_reply_target(self.request.GET.get('reply_to'))
@@ -137,3 +147,29 @@ class PostDetailView(BlogSidebarMixin, DetailView):
             form.instance.parent_id = reply_to.parent_id or reply_to.pk
         comment = form.save()
         return redirect(f'{self.object.get_absolute_url()}#comment-{comment.pk}')
+
+class CommentOwnerMixin:
+    model=Comment
+
+    def get_queryset(self):
+        return super().get_queryset().filter(post__in=Post.objects.published()).select_related('post')
+
+
+class CommentUpdateView(CommentOwnerMixin, InlineEditMixin, SuccessMessageMixin, UpdateView):
+    form_class=CommentEditForm
+    edit_param='edit_comment'
+    success_message='Your comment has been updated.'
+
+
+    def get_parent(self):
+        return self.object.post
+
+    def get_anchor(self):
+        return f'#comment-{self.object.pk}'
+
+
+class CommentDeleteView(CommentOwnerMixin, OwnerDeleteMixin, SuccessMessageMixin, DeleteView):
+    success_message='Your comment has been deleted.'
+
+    def get_success_url(self):
+        return f'{self.object.post.get_absolute_url()}#comment-list'

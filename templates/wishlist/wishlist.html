@@ -81,7 +81,7 @@
 							</div>
 						</form>
 						{% for item in items %}
-						<form id="wishlist-remove-{{ item.pk }}" method="post" action="{% url 'wishlist:remove' item.product_id %}">
+						<form id="wishlist-remove-{{ item.pk }}" method="post" action="{% url 'wishlist:remove' item.product_id %}" data-confirm="Remove &ldquo;{{ item.product.title }}&rdquo; from your wishlist?">
 							{% csrf_token %}
 						</form>
 						<form id="wishlist-cart-{{ item.pk }}" method="post" action="{% url 'cart:add' item.product_id %}">
