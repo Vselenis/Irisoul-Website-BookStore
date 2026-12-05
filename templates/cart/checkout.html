@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static shop_tags %}
 
 {% block content %}
 	<div class="page-content bg-white">
@@ -75,8 +75,8 @@
 											<td class="product-item-img"><img src="{{ item.product.image.url }}" alt="{{ item.product.title }}"></td>
 											<td class="product-item-name">{{ item.product.title }}</td>
 											<td class="text-nowrap">&times;&nbsp;{{ item.quantity }}</td>
-											<td class="product-item-price text-nowrap">{{ item.product.current_price }}&nbsp;€</td>
-											<td class="product-price text-nowrap">{{ item.total }}&nbsp;€</td>
+											<td class="product-item-price text-nowrap">{{ item.product.current_price|euro }}</td>
+											<td class="product-price text-nowrap">{{ item.total|euro }}</td>
 										</tr>
 										{% endfor %}
 									</tbody>
@@ -89,15 +89,15 @@
 								<tbody>
 									<tr>
 										<td>Order Subtotal</td>
-										<td>{{ cart_summary.subtotal }}&nbsp;€</td>
+										<td>{{ cart_summary.subtotal|euro }}</td>
 									</tr>
 									<tr>
 										<td>Shipping</td>
-										<td>{% if cart_summary.free_shipping %}Free Shipping{% else %}{{ cart_summary.shipping }}&nbsp;€{% endif %}</td>
+										<td>{% if cart_summary.free_shipping %}Free Shipping{% else %}{{ cart_summary.shipping|euro }}{% endif %}</td>
 									</tr>
 									<tr>
 										<td>Total</td>
-										<td>{{ cart_summary.total }}&nbsp;€</td>
+										<td>{{ cart_summary.total|euro }}</td>
 									</tr>
 								</tbody>
 							</table>

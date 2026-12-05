@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static l10n %}
+{% load static l10n shop_tags %}
 
 {% block extra_css %}
 	<link rel="stylesheet" type="text/css" href="{% static 'icons/themify/themify-icons.css' %}">
@@ -38,13 +38,13 @@
 									<tr data-cart-row data-update-url="{% url 'cart:update' item.product_id %}" data-unit-price="{{ item.product.current_price|unlocalize }}">
 										<td class="product-item-img"><a href="{{ item.product.get_absolute_url }}"><img src="{{ item.product.image.url }}" alt="{{ item.product.title }}"></a></td>
 										<td class="product-item-name"><a href="{{ item.product.get_absolute_url }}">{{ item.product.title }}</a></td>
-										<td class="product-item-price">{{ item.product.current_price }}&nbsp;€{% if item.product.has_promo %} <del>{{ item.product.price }}&nbsp;€</del>{% endif %}</td>
+										<td class="product-item-price">{{ item.product.current_price|euro }}{% if item.product.has_promo %} <del>{{ item.product.price|euro }}</del>{% endif %}</td>
 										<td class="product-item-quantity">
 											<div class="quantity btn-quantity style-1 me-3">
 												<input class="quantity-input" type="text" value="{{ item.quantity }}" name="quantity" aria-label="Quantity of {{ item.product.title }}" data-saved="{{ item.quantity }}" data-mini-quantity="{{ item.product_id }}" data-bts-min="1" data-bts-max="100"/>
 											</div>
 										</td>
-										<td class="product-item-totle" data-cart-row-total>{{ item.total }}&nbsp;€</td>
+										<td class="product-item-totle" data-cart-row-total>{{ item.total|euro }}</td>
 										<td class="product-item-close"><button type="submit" class="ti-close" form="cart-remove-{{ item.pk }}" aria-label="Remove {{ item.product.title }}"></button></td>
 									</tr>
 									{% else %}
@@ -74,19 +74,19 @@
 										<tbody>
 											<tr>
 												<td>Order Subtotal</td>
-												<td id="cart-subtotal">{{ cart_summary.subtotal }}&nbsp;€</td>
+												<td id="cart-subtotal">{{ cart_summary.subtotal|euro }}</td>
 											</tr>
 											<tr>
 												<td>Shipping</td>
-												<td id="cart-shipping">{% if cart_summary.free_shipping %}Free Shipping{% else %}{{ cart_summary.shipping }}&nbsp;€{% endif %}</td>
+												<td id="cart-shipping">{% if cart_summary.free_shipping %}Free Shipping{% else %}{{ cart_summary.shipping|euro }}{% endif %}</td>
 											</tr>
 											<tr>
 												<td>Total</td>
-												<td id="cart-total">{{ cart_summary.total }}&nbsp;€</td>
+												<td id="cart-total">{{ cart_summary.total|euro }}</td>
 											</tr>
 										</tbody>
 									</table>
-									<p class="m-b0">Free shipping on orders from {{ cart_summary.free_shipping_threshold }}&nbsp;€.</p>
+									<p class="m-b0">Free shipping on orders from {{ cart_summary.free_shipping_threshold|euro }}.</p>
 								</div>
 							</div>
 							<div class="col-md-6 text-md-end m-b30">

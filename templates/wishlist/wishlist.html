@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static l10n %}
+{% load static l10n shop_tags %}
 
 {% block extra_css %}
 	<link rel="stylesheet" type="text/css" href="{% static 'icons/themify/themify-icons.css' %}">
@@ -61,13 +61,13 @@
 										<tr data-wishlist-row data-unit-price="{{ item.product.current_price|unlocalize }}">
 											<td class="product-item-img"><a href="{{ item.product.get_absolute_url }}"><img src="{{ item.product.image.url }}" alt="{{ item.product.title }}"></a></td>
 											<td class="product-item-name"><a href="{{ item.product.get_absolute_url }}">{{ item.product.title }}</a></td>
-											<td class="product-item-price">{{ item.product.current_price }}&nbsp;€{% if item.product.has_promo %} <del>{{ item.product.price }}&nbsp;€</del>{% endif %}</td>
+											<td class="product-item-price">{{ item.product.current_price|euro }}{% if item.product.has_promo %} <del>{{ item.product.price|euro }}</del>{% endif %}</td>
 											<td class="product-item-quantity">
 												<div class="quantity btn-quantity style-1 me-3">
 													<input class="quantity-input" type="text" value="{{ item.quantity }}" name="quantity-{{ item.pk }}" aria-label="Quantity of {{ item.product.title }}" data-bts-min="1" data-bts-max="100"/>
 												</div>
 											</td>
-											<td class="product-item-totle" data-wishlist-total>{{ item.total }}&nbsp;€</td>
+											<td class="product-item-totle" data-wishlist-total>{{ item.total|euro }}</td>
 											<td class="product-item-totle"><button type="submit" form="wishlist-cart-{{ item.pk }}" class="btn btn-primary btnhover">Add To Cart</button></td>
 											<td class="product-item-close"><button type="submit" class="ti-close" form="wishlist-remove-{{ item.pk }}" aria-label="Remove {{ item.product.title }}"></button></td>
 										</tr>

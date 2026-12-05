@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% load static l10n %}
+{% load static l10n shop_tags %}
 
 {% block extra_css %}
 	<link rel="stylesheet" type="text/css" href="{% static 'icons/themify/themify-icons.css' %}">
@@ -21,7 +21,7 @@
 									<h3 class="title">{{ product.title }}</h3>
 									<div class="shop-item-rating">
 										<div class="d-lg-flex d-sm-inline-flex d-flex align-items-center">
-											{% include 'products/includes/rating_stars.html' with stars=product.rating_stars %}
+											{% rating_stars product.rating_stars %}
 											<h6 class="m-b0">{{ product.avg_rating|floatformat:1 }}</h6>
 										</div>
 									</div>
@@ -67,15 +67,15 @@
 										<a href="javascript:void(0);" class="description-toggle" id="description-toggle" hidden>View more</a>
 									</div>
 									{% if product.is_bundle and product.has_promo %}
-									<p class="text-primary m-b10">You save {{ product.saving }}&nbsp;€</p>
+									<p class="text-primary m-b10">You save {{ product.saving|euro }}</p>
 									{% endif %}
 									<div class="book-footer">
 										<div class="price">
 											{% if product.is_free_pdf %}
 											<h5>Free</h5>
 											{% else %}
-											<h5 data-unit-price="{{ product.current_price|unlocalize }}">{{ product.current_price }}&nbsp;€</h5>
-											{% if product.has_promo %}<p class="p-lr10" data-unit-price="{{ product.price|unlocalize }}">{{ product.price }}&nbsp;€</p>{% endif %}
+											<h5 data-unit-price="{{ product.current_price|unlocalize }}">{{ product.current_price|euro }}</h5>
+											{% if product.has_promo %}<p class="p-lr10" data-unit-price="{{ product.price|unlocalize }}">{{ product.price|euro }}</p>{% endif %}
 											{% endif %}
 										</div>
 										<div class="product-num">
@@ -195,7 +195,7 @@
 																	<span>{{ review.created_at|date:'F j, Y' }}</span>
 																</div>
 															</div>
-															{% include 'products/includes/rating_stars.html' with stars=review.rating %}
+															{% rating_stars review.rating %}
 															<div class="comment-content dlab-page-text">
 																<p>{{ review.comment|linebreaksbr }}</p>
 															</div>

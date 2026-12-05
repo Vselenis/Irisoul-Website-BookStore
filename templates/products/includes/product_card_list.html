@@ -1,3 +1,4 @@
+{% load shop_tags %}
 						<div class="col-md-12 col-sm-12">
 							<div class="dz-shop-card style-2">
 								<div class="dz-media">
@@ -15,8 +16,8 @@
 											<h4 class="title mb-0"><a href="{{ product.get_absolute_url }}">{{ product.title }}</a></h4>
 										</div>
 										<div class="price">
-											{% if product.is_free_pdf %}<span class="price-num text-primary">Free</span>{% else %}<span class="price-num text-primary">{{ product.current_price }}&nbsp;€</span>
-											{% if product.has_promo %}<del>{{ product.price }}&nbsp;€</del>{% endif %}{% endif %}
+											{% if product.is_free_pdf %}<span class="price-num text-primary">Free</span>{% else %}<span class="price-num text-primary">{{ product.current_price|euro }}</span>
+											{% if product.has_promo %}<del>{{ product.price|euro }}</del>{% endif %}{% endif %}
 										</div>
 									</div>
 
@@ -32,7 +33,7 @@
 											</div>
 											<div class="review-num">
 												<h4>{{ product.avg_rating|floatformat:1 }}</h4>
-												{% include 'products/includes/rating_stars.html' with stars=product.rating_stars %}
+												{% rating_stars product.rating_stars %}
 												<span><a href="{{ product.get_absolute_url }}#reviews"> {{ product.review_count }} Review{{ product.review_count|pluralize }}</a></span>
 											</div>
 										</div>
@@ -40,7 +41,7 @@
 											{% if product.is_bundle %}
 											<ul class="book-info">
 												<li><span>Includes</span>{{ product.bundle.items.all|join:', ' }}</li>
-												<li><span>You save</span>{{ product.saving }}&nbsp;€</li>
+												<li><span>You save</span>{{ product.saving|euro }}</li>
 											</ul>
 											{% elif product.book_details %}
 											<ul class="book-info">

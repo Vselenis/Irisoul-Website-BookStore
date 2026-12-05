@@ -1,3 +1,4 @@
+{% load shop_tags %}
 <div class="swiper-slide">
 	<div class="books-card">
 		<div class="dz-media">
@@ -12,8 +13,8 @@
 			</div>
 			<div class="book-footer">
 				<div class="price">
-					<span class="price-num">{{ bundle.current_price }}&nbsp;€</span>
-					{% if bundle.has_promo %}<del>{{ bundle.price }}&nbsp;€</del>{% endif %}
+					<span class="price-num">{{ bundle.current_price|euro }}</span>
+					{% if bundle.has_promo %}<del>{{ bundle.price|euro }}</del>{% endif %}
 				</div>
 			</div>
 		</div>

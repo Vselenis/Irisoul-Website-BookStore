@@ -1,3 +1,4 @@
+{% load shop_tags %}
 							<div class="col-book style-2">
 								<div class="dz-shop-card style-1">
 									<div class="dz-media{% if product.product_type == 'board_game' %} media-fit{% endif %}">
@@ -12,11 +13,11 @@
 											<li><a href="?category={{ category.slug }}&amp;view=grid">{{ category.name|upper }}{% if not forloop.last %},{% endif %}</a></li>
 											{% endfor %}
 										</ul>
-										{% include 'products/includes/rating_stars.html' with stars=product.rating_stars %}
+										{% rating_stars product.rating_stars %}
 										<div class="book-footer">
 											<div class="price">
-												{% if product.is_free_pdf %}<span class="price-num">Free</span>{% else %}<span class="price-num">{{ product.current_price }}&nbsp;€</span>
-												{% if product.has_promo %}<del>{{ product.price }}&nbsp;€</del>{% endif %}{% endif %}
+												{% if product.is_free_pdf %}<span class="price-num">Free</span>{% else %}<span class="price-num">{{ product.current_price|euro }}</span>
+												{% if product.has_promo %}<del>{{ product.price|euro }}</del>{% endif %}{% endif %}
 											</div>
 											{% if product.is_free_pdf %}<a href="{{ product.get_download_url }}" class="btn btn-secondary box-btn btnhover btnhover2"><i class="fas fa-download m-r10"></i> Free Download</a>{% else %}<button type="submit" form="cart-add-{{ product.pk }}" class="btn btn-secondary box-btn btnhover btnhover2"><i class="flaticon-shopping-cart-1 m-r10"></i> Add to cart</button>{% endif %}
 										</div>

@@ -1,3 +1,4 @@
+{% load shop_tags %}
 <div class="swiper-slide">
 	<div class="books-card style-1">
 		<div class="dz-media{% if product.product_type == 'board_game' %} media-fit{% endif %}">
@@ -9,7 +10,7 @@
 			<span class="price">Free</span>
 			<a href="{{ product.get_download_url }}" class="btn btn-secondary btnhover btnhover2"><i class="fas fa-download m-r10"></i> Free Download</a>
 			{% else %}
-			<span class="price">{{ product.current_price }}&nbsp;€</span>
+			<span class="price">{{ product.current_price|euro }}</span>
 			<button type="submit" form="cart-add-{{ product.pk }}" class="btn btn-secondary btnhover btnhover2"><i class="flaticon-shopping-cart-1 m-r10"></i> Add to cart</button>
 			{% endif %}
 		</div>
