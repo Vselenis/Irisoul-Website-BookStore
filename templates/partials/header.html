@@ -128,15 +128,16 @@
 				<!-- header search nav -->
 				<div class="header-search-nav">
 					{% with current_list=request.resolver_match.url_name %}
-					<form class="header-item-search" method="get" action="{% url 'products:search' %}" role="search">
+					<form class="header-item-search" method="get" action="{% url 'products:search' %}" role="search" data-live-search data-api-url="{% url 'api:product-list' %}">
 						<div class="input-group search-input">
 							<select class="default-select" name="type" aria-label="Search in">
-								<option value="books">Books</option>
-								<option value="board-games"{% if current_list == 'board_game-list' %} selected{% endif %}>Board Games</option>
+								<option value="books" data-api-type="book">Books</option>
+								<option value="board-games" data-api-type="board_game"{% if current_list == 'board_game-list' %} selected{% endif %}>Board Games</option>
 							</select>
-							<input type="text" name="q" maxlength="100" class="form-control" aria-label="Search" placeholder="Search Items Here" value="{% if current_list == 'book-list' or current_list == 'board_game-list' %}{{ request.GET.q }}{% endif %}">
+							<input type="text" name="q" maxlength="100" class="form-control" aria-label="Search" placeholder="Search Items Here" autocomplete="off" aria-autocomplete="list" aria-controls="live-search-results" aria-expanded="false" value="{% if current_list == 'book-list' or current_list == 'board_game-list' %}{{ request.GET.q }}{% endif %}">
 							<button class="btn" type="submit" aria-label="Search"><i class="flaticon-loupe"></i></button>
 						</div>
+						<div class="live-search-results" id="live-search-results" role="listbox" aria-label="Search suggestions" hidden></div>
 					</form>
 					{% endwith %}
 				</div>

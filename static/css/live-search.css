@@ -1,0 +1,89 @@
+.live-search-results {
+	position: absolute;
+	top: calc(50% + 30px);
+	left: 0;
+	right: 0;
+	z-index: 1000;
+	max-height: 70vh;
+	overflow-y: auto;
+	padding: 6px 0;
+	background-color: #fff;
+	border-radius: var(--border-radius-base);
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.live-search-results[hidden] {
+	display: none;
+}
+
+.live-search-item {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 8px 16px;
+	color: var(--title);
+}
+
+.live-search-item:hover,
+.live-search-item.is-active {
+	background-color: var(--rgba-primary-1);
+	color: var(--title);
+}
+
+.live-search-image {
+	flex-shrink: 0;
+	width: 40px;
+	height: 54px;
+	object-fit: cover;
+	border-radius: 4px;
+}
+
+.live-search-info {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.live-search-title,
+.live-search-meta {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.live-search-title {
+	font-weight: 600;
+}
+
+.live-search-meta {
+	font-size: 13px;
+	color: #888;
+}
+
+.live-search-price {
+	font-weight: 600;
+	white-space: nowrap;
+	color: var(--primary);
+}
+
+.live-search-empty {
+	margin: 0;
+	padding: 10px 16px;
+	color: #888;
+}
+
+.live-search-all {
+	display: block;
+	margin-top: 6px;
+	padding: 10px 16px;
+	border-top: 1px solid rgba(0, 0, 0, 0.08);
+	font-weight: 600;
+	color: var(--primary);
+}
+
+.live-search-all:hover,
+.live-search-all.is-active {
+	background-color: var(--rgba-primary-1);
+	color: var(--primary-hover);
+}
