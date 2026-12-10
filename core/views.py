@@ -13,6 +13,7 @@ from products.models import Product, promo_active_q
 from .forms import ContactForm, NewsletterForm
 from .models import Subscriber
 
+from .emails import send_contact_emails, send_newsletter_email
 # Create your views here.
 
 class HomeView(TemplateView):
@@ -62,6 +63,10 @@ class ContactView(SuccessMessageMixin, CreateView):
     success_url = reverse_lazy('core:contact')
     success_message = 'Thank you, your message has been sent.'
 
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        send_contact_emails(self.object)
+        return response
 
 class NewsletterSubscribeView(View):
     http_method_names = ['post']
@@ -79,5 +84,6 @@ class NewsletterSubscribeView(View):
         if not subscriber.is_active:
             subscriber.is_active=True
             subscriber.save(update_fields=['is_active'])
+            send_newsletter_email(subscriber.email)
         return JsonResponse({'status': 1, 'msg': 'Thank you for subscribing!'})
 

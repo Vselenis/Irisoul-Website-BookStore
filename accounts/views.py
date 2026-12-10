@@ -12,6 +12,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 
 from .forms import LoginForm, RegistrationForm, ProfileForm
 from .models import User
+from core.emails import send_registration_email
 # Create your views here.
 
 
@@ -52,6 +53,7 @@ class RegisterView(CreateView):
     def form_valid(self, form):
         response = super().form_valid(form)
         login(self.request, self.object)
+        send_registration_email(self.object.email)
         return response
 
 class ProfileView(LoginRequiredMixin, SuccessMessageMixin, UpdateView):
