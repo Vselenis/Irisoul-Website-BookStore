@@ -150,3 +150,6 @@ Database tables are created with `python manage.py migrate` against the Azure da
 | `wishlist` | User wishlist |
 | `cart` | Shopping cart |
 | `api` | Read-only REST API |
+
+## Site Template used
+Bookland - https://themeforest.net/item/bookland-bookstore-ecommerce-bootstrap-5-html-template/39124785 
